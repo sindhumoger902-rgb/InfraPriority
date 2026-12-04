@@ -1,0 +1,17 @@
+{
+  "name": "public-infrastructure-system",
+  "version": "1.0.0",
+  "description": "Evidence Based Public Infrastructure Maintenance System",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "muk": "^0.5.3",
+    "multer": "^2.5.0"
+  }
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InfraPriority - Infrastructure Maintenance</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>INFRA<br>PRIORITY</h2>
+
+    <p>PUBLIC INFRASTRUCTURE</p>
+
+    <button onclick="showSection('dashboard')">Dashboard</button>
+
+    <button onclick="showSection('report')">Report Issue</button>
+
+    <button onclick="showSection('issues')">Priority Ranking</button>
+
+    <button onclick="showSection('history')">Maintenance History</button>
+
+</div>
+
+
+<div class="main">
+
+    <header>
+
+        <h1>Infrastructure Maintenance Dashboard</h1>
+
+        <span>Municipal Authority Portal</span>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard">
+
+        <h2>Dashboard Overview</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Issues</h3>
+                <h1 id="total">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Pending Issues</h3>
+                <h1 id="pending">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Critical Issues</h3>
+                <h1 id="critical">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Resolved Issues</h3>
+                <h1 id="resolved">0</h1>
+            </div>
+
+        </div>
+
+        <h2>Recent Infrastructure Issues</h2>
+
+        <div id="recentIssues"></div>
+
+    </section>
+
+
+    <!-- REPORT ISSUE -->
+
+    <section id="report" class="hidden">
+
+        <h2>Report New Infrastructure Issue</h2>
+
+        <form id="issueForm">
+
+            <!-- ISSUE TITLE -->
+
+            <label>Issue Title</label>
+
+            <input
+                name="title"
+                id="issueTitle"
+                required
+                placeholder="Example: Large pothole"
+            >
+
+
+            <!-- ISSUE CATEGORY -->
+
+            <label>Issue Category</label>
+
+            <select name="category" id="category" required>
+
+                <option value="">Select Category</option>
+
+                <option>Road Damage</option>
+
+                <option>Drainage Problem</option>
+
+                <option>Streetlight Failure</option>
+
+                <option>Damaged Footpath</option>
+
+                <option>Water Network Problem</option>
+
+                <option>Public Building Damage</option>
+
+            </select>
+
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="feature-box">
+
+                <h3>📷 Upload Infrastructure Issue Photo</h3>
+
+                <label for="imageInput">Upload Photo</label>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    required
+                >
+
+                <img
+                    id="imagePreview"
+                    class="image-preview hidden"
+                    alt="Selected issue photograph"
+                >
+
+                <p id="imageStatus" class="info-text">
+
+                    Upload a photograph of the infrastructure issue.
+
+                </p>
+
+            </div>
+
+
+            <!-- GPS LOCATION -->
+
+            <div class="feature-box">
+
+                <h3>📍 Automatic Geo-tagged Location</h3>
+
+                <button type="button" id="getLocation">
+
+                    Get Current Location
+
+                </button>
+
+                <p id="locationStatus" class="info-text">
+
+                    Location not detected yet.
+
+                </p>
+
+                <label>Location / Address</label>
+
+                <input
+                    name="location"
+                    id="location"
+                    required
+                    placeholder="Enter or detect location"
+                >
+
+            </div>
+            <!-- GEMINI AI ANALYSIS -->
+
+<div class="feature-box">
+
+    <h3>🤖 Gemini AI-Powered Issue Analysis</h3>
+
+    <p class="info-text">
+        Upload an infrastructure photograph and analyse visible damage using Gemini AI.
+    </p>
+
+    <button type="button" id="analyseAI">
+        Analyse with Gemini AI
+    </button>
+
+    <p id="aiStatus" class="info-text">
+        Waiting for image analysis.
+    </p>
+
+    <div id="aiResults" class="ai-results hidden">
+
+        <h3>Gemini AI Detection Results</h3>
+
+        <p>
+            Detected Issue:
+            <strong id="detectedIssue">-</strong>
+        </p>
+
+        <p>
+            Confidence:
+            <strong id="confidence">-</strong>
+        </p>
+
+        <p>
+            Damage Type:
+            <strong id="damageType">-</strong>
+        </p>
+
+        <p>
+            Estimated Severity:
+            <strong id="aiSeverity">-</strong>
+        </p>
+
+        <p>
+            Estimated Safety Risk:
+            <strong id="aiSafety">-</strong>
+        </p>
+
+        <p>
+            Details:
+            <strong id="detectionDetails">-</strong>
+        </p>
+
+        <p>
+            Warning:
+            <strong id="aiWarning">-</strong>
+        </p>
+
+    </div>
+
+</div>
+
+           
+
+                    
+
+
+            <!-- DESCRIPTION -->
+
+            <label>Description</label>
+
+            <textarea
+                name="description"
+                id="description"
+                required
+                placeholder="Describe the infrastructure issue"
+            ></textarea>
+
+
+            <!-- SEVERITY -->
+
+            <label>Severity (1-5)</label>
+
+            <input
+                type="number"
+                name="severity"
+                id="severity"
+                min="1"
+                max="5"
+                required
+            >
+
+            <p class="info-text">
+
+                AI-generated severity score. You can review and edit it.
+
+            </p>
+
+
+            <!-- PUBLIC SAFETY RISK -->
+
+            <label>Public Safety Risk (1-5)</label>
+
+            <input
+                type="number"
+                name="safety"
+                id="safety"
+                min="1"
+                max="5"
+                required
+            >
+
+            <p class="info-text">
+
+                AI-generated public safety risk score. You can review and edit it.
+
+            </p>
+
+
+            <!-- PEOPLE AFFECTED -->
+
+            <label>Estimated People Affected</label>
+
+            <input
+                type="number"
+                id="peopleAffectedCount"
+                min="0"
+                readonly
+                placeholder="Estimated by location analysis"
+            >
+
+            <p id="peopleStatus" class="info-text">
+
+                Detect GPS location to estimate affected population.
+
+            </p>
+
+
+            <!-- PEOPLE IMPACT SCORE -->
+
+            <label>People Impact Score (1-5)</label>
+
+            <input
+                type="number"
+                name="people"
+                id="people"
+                min="1"
+                max="5"
+                required
+            >
+
+            <p class="info-text">
+
+                This score is used by the existing priority ranking system.
+
+            </p>
+
+
+            <!-- SUBMIT REPORT -->
+
+            <button type="submit" id="submitReport">
+
+                Submit Report
+
+            </button>
+
+        </form>
+
+        <div id="reportResult"></div>
+
+    </section>
+
+
+    <!-- PRIORITY RANKING -->
+
+    <section id="issues" class="hidden">
+
+        <h2>Smart Priority Ranking</h2>
+
+        <p>
+            Issues are automatically ranked according to their priority scores.
+        </p>
+
+        <div id="issueList"></div>
+
+    </section>
+
+
+    <!-- MAINTENANCE HISTORY -->
+
+    <section id="history" class="hidden">
+
+        <h2>Maintenance History</h2>
+
+        <p>
+            Select an issue from Priority Ranking to view its history.
+        </p>
+
+        <div id="historyList"></div>
+
+    </section>
+
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
